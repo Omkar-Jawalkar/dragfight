@@ -2,4 +2,5 @@
 *.xcodeproj/project.xcworkspace/xcuserdata/
 DerivedData/
 build/
+dist/
 .DS_Store

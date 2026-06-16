@@ -1,6 +1,6 @@
 import Foundation
 
-enum CharacterState: Equatable {
+enum CharacterState: String, Equatable, CaseIterable {
     case idle
     case run
     case ride
@@ -9,4 +9,7 @@ enum CharacterState: Equatable {
     case attack
     case celebrate
     case goodbye
+
+    /// Suffix used when looking up sprite-sheet image assets, e.g. "knight_idle".
+    var assetKey: String { rawValue }
 }

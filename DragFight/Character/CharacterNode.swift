@@ -3,8 +3,20 @@ import SpriteKit
 final class CharacterNode: SKSpriteNode {
     private(set) var state: CharacterState = .idle
     private var kind: CharacterKind = .knight
-    private var animationFrames: [CharacterState: [SKTexture]] = [:]
+    private var animations: [CharacterState: CharacterAnimation] = [:]
     private let motionLines = SKNode()
+
+    /// On-screen height used when rendering sprite-sheet art (width follows the art's aspect).
+    /// Tuned per kind so the visible character reads at a similar size despite different
+    /// source frame paddings.
+    private var spriteTargetHeight: CGFloat {
+        switch kind {
+        case .knight: return 132
+        case .huntress: return 96
+        case .koro: return 82
+        }
+    }
+    private let proceduralSize = CGSize(width: 76, height: 76)
 
     init(kind: CharacterKind) {
         let texture = PixelArtGenerator.characterTexture(kind: kind, state: .idle, frame: 0)
@@ -40,18 +52,23 @@ final class CharacterNode: SKSpriteNode {
         state = newState
         removeAction(forKey: "state")
         motionLines.isHidden = newState != .ride
-        guard let frames = animationFrames[newState], !frames.isEmpty else { return }
+        guard let animation = animations[newState], !animation.frames.isEmpty else { return }
 
-        if frames.count == 1 {
-            texture = frames[0]
+        if animation.frames.count == 1 {
+            texture = animation.frames[0]
             return
         }
 
-        let animation = SKAction.animate(with: frames, timePerFrame: frameDuration(for: newState))
+        let action = SKAction.animate(
+            with: animation.frames,
+            timePerFrame: animation.timePerFrame,
+            resize: false,
+            restore: false
+        )
         if newState == .idle || newState == .run || newState == .ride || newState == .fight {
-            run(SKAction.repeatForever(animation), withKey: "state")
+            run(SKAction.repeatForever(action), withKey: "state")
         } else {
-            run(animation, withKey: "state")
+            run(action, withKey: "state")
         }
     }
 
@@ -81,16 +98,43 @@ final class CharacterNode: SKSpriteNode {
     }
 
     private func buildAnimations() {
-        animationFrames = [
-            .idle: PixelArtGenerator.characterFrames(kind: kind, state: .idle, count: 2),
-            .run: PixelArtGenerator.characterFrames(kind: kind, state: .run, count: 4),
-            .ride: PixelArtGenerator.characterFrames(kind: kind, state: .ride, count: 2),
-            .fight: PixelArtGenerator.characterFrames(kind: kind, state: .fight, count: 2),
-            .jump: PixelArtGenerator.characterFrames(kind: kind, state: .jump, count: 2),
-            .attack: PixelArtGenerator.characterFrames(kind: kind, state: .attack, count: 4),
-            .celebrate: PixelArtGenerator.characterFrames(kind: kind, state: .celebrate, count: 3),
-            .goodbye: PixelArtGenerator.characterFrames(kind: kind, state: .idle, count: 2)
+        let proceduralFrameCounts: [CharacterState: Int] = [
+            .idle: 2, .run: 4, .ride: 2, .fight: 2,
+            .jump: 2, .attack: 4, .celebrate: 3, .goodbye: 2
         ]
+
+        var built: [CharacterState: CharacterAnimation] = [:]
+        var usesSpriteSheet = false
+
+        for state in CharacterState.allCases {
+            if let sheet = CharacterSpriteLibrary.animation(kind: kind, state: state) {
+                built[state] = sheet
+                usesSpriteSheet = true
+            } else {
+                let proceduralState: CharacterState = state == .goodbye ? .idle : state
+                let count = proceduralFrameCounts[state] ?? 2
+                let frames = PixelArtGenerator.characterFrames(kind: kind, state: proceduralState, count: count)
+                built[state] = CharacterAnimation(frames: frames, timePerFrame: frameDuration(for: state))
+            }
+        }
+
+        animations = built
+        applyBaseSize(usesSpriteSheet: usesSpriteSheet)
+    }
+
+    private func applyBaseSize(usesSpriteSheet: Bool) {
+        guard usesSpriteSheet,
+              let firstFrame = animations[.idle]?.frames.first ?? animations[.run]?.frames.first else {
+            size = proceduralSize
+            return
+        }
+        let frameSize = firstFrame.size()
+        guard frameSize.height > 0 else {
+            size = proceduralSize
+            return
+        }
+        let scale = spriteTargetHeight / frameSize.height
+        size = CGSize(width: frameSize.width * scale, height: frameSize.height * scale)
     }
 
     private func frameDuration(for state: CharacterState) -> TimeInterval {

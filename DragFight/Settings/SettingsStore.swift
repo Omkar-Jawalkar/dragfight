@@ -2,18 +2,53 @@ import Foundation
 
 enum CharacterKind: String, CaseIterable, Identifiable {
     case knight
-    case ninja
-    case wizard
+    case huntress
+    case koro
 
     var id: String { rawValue }
 
     var displayName: String {
         switch self {
         case .knight: return "Knight"
-        case .ninja: return "Ninja"
-        case .wizard: return "Wizard"
+        case .huntress: return "Huntress"
+        case .koro: return "Koro"
         }
     }
+
+    /// How this character deals damage: up-close melee or a thrown/cast projectile.
+    var attackStyle: AttackStyle {
+        switch self {
+        case .knight, .koro: return .melee
+        case .huntress: return .ranged
+        }
+    }
+
+    /// The projectile fired by ranged characters (nil for melee).
+    var projectileStyle: ProjectileStyle? {
+        switch self {
+        case .knight, .koro: return nil
+        case .huntress: return .arrow
+        }
+    }
+
+    /// Number of slash arcs shown per melee hit (Koro's triple-katana combo).
+    var meleeSlashes: Int {
+        switch self {
+        case .koro: return 3
+        default: return 1
+        }
+    }
+}
+
+enum AttackStyle {
+    case melee
+    case ranged
+}
+
+enum ProjectileStyle {
+    case sphere
+    case spell
+    case arrow
 }
 
 enum AttackFrequency: String, CaseIterable, Identifiable {
@@ -96,7 +131,7 @@ final class SettingsStore: ObservableObject {
         characterKind = CharacterKind(rawValue: defaults.string(forKey: Keys.characterKind) ?? "") ?? .knight
         attackFrequency = AttackFrequency(rawValue: defaults.string(forKey: Keys.attackFrequency) ?? "") ?? .normal
         effectsEnabled = defaults.object(forKey: Keys.effectsEnabled) as? Bool ?? true
-        hpMode = HPMode(rawValue: defaults.string(forKey: Keys.hpMode) ?? "") ?? .enabled
+        hpMode = HPMode(rawValue: defaults.string(forKey: Keys.hpMode) ?? "") ?? .disabled
     }
 
     private func notifyChange() {

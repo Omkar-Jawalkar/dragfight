@@ -69,11 +69,12 @@ enum PixelArtGenerator {
         let palette = CharacterPalette(kind: kind)
         let bounce = bounceOffset(state: state, frame: frame)
 
+        drawShadow(on: &canvas, state: state, frame: frame, bounce: bounce)
         drawCape(on: &canvas, palette: palette, state: state, frame: frame, bounce: bounce)
-        drawBody(on: &canvas, palette: palette, state: state, frame: frame, bounce: bounce)
-        drawHead(on: &canvas, palette: palette, state: state, frame: frame, bounce: bounce)
-        drawSword(on: &canvas, palette: palette, state: state, frame: frame, bounce: bounce)
         drawLegs(on: &canvas, palette: palette, state: state, frame: frame, bounce: bounce)
+        drawBody(on: &canvas, palette: palette, kind: kind, state: state, frame: frame, bounce: bounce)
+        drawHead(on: &canvas, palette: palette, kind: kind, state: state, frame: frame, bounce: bounce)
+        drawWeapon(on: &canvas, palette: palette, kind: kind, state: state, frame: frame, bounce: bounce)
 
         return canvas.toImage(displaySize: NSSize(
             width: CGFloat(nativeSize) * displayScale,
@@ -82,40 +83,58 @@ enum PixelArtGenerator {
     }
 
     private struct CharacterPalette {
+        let outline: NSColor
         let hair: NSColor
         let skin: NSColor
+        let skinShadow: NSColor
         let tunic: NSColor
+        let tunicShadow: NSColor
         let trim: NSColor
         let cape: NSColor
         let pants: NSColor
-        let sword: NSColor
+        let boots: NSColor
+        let weapon: NSColor
+        let accent: NSColor
 
         init(kind: CharacterKind) {
+            outline = NSColor(calibratedRed: 0.08, green: 0.08, blue: 0.12, alpha: 1)
             switch kind {
             case .knight:
-                hair = NSColor(calibratedRed: 0.35, green: 0.58, blue: 0.92, alpha: 1)
-                skin = NSColor(calibratedRed: 1, green: 0.82, blue: 0.65, alpha: 1)
-                tunic = NSColor(calibratedRed: 0.28, green: 0.46, blue: 0.82, alpha: 1)
-                trim = NSColor(calibratedRed: 1, green: 0.84, blue: 0.2, alpha: 1)
-                cape = NSColor(calibratedRed: 0.82, green: 0.18, blue: 0.2, alpha: 1)
-                pants = NSColor(calibratedRed: 0.18, green: 0.2, blue: 0.35, alpha: 1)
-                sword = NSColor(white: 0.95, alpha: 1)
-            case .ninja:
-                hair = NSColor(calibratedRed: 0.12, green: 0.12, blue: 0.16, alpha: 1)
-                skin = NSColor(calibratedRed: 0.85, green: 0.7, blue: 0.6, alpha: 1)
-                tunic = NSColor(calibratedRed: 0.1, green: 0.1, blue: 0.14, alpha: 1)
-                trim = NSColor(calibratedRed: 0.75, green: 0.12, blue: 0.15, alpha: 1)
-                cape = NSColor(calibratedRed: 0.15, green: 0.08, blue: 0.1, alpha: 1)
-                pants = NSColor(calibratedRed: 0.08, green: 0.08, blue: 0.12, alpha: 1)
-                sword = NSColor(white: 0.75, alpha: 1)
-            case .wizard:
-                hair = NSColor(calibratedRed: 0.55, green: 0.3, blue: 0.85, alpha: 1)
-                skin = NSColor(calibratedRed: 0.95, green: 0.8, blue: 0.7, alpha: 1)
-                tunic = NSColor(calibratedRed: 0.35, green: 0.22, blue: 0.65, alpha: 1)
-                trim = NSColor(calibratedRed: 0.45, green: 0.85, blue: 1, alpha: 1)
-                cape = NSColor(calibratedRed: 0.25, green: 0.15, blue: 0.45, alpha: 1)
-                pants = NSColor(calibratedRed: 0.2, green: 0.12, blue: 0.35, alpha: 1)
-                sword = NSColor(calibratedRed: 0.6, green: 0.85, blue: 1, alpha: 1)
+                hair = NSColor(calibratedRed: 0.55, green: 0.38, blue: 0.22, alpha: 1)
+                skin = NSColor(calibratedRed: 0.96, green: 0.78, blue: 0.62, alpha: 1)
+                skinShadow = NSColor(calibratedRed: 0.78, green: 0.58, blue: 0.42, alpha: 1)
+                tunic = NSColor(calibratedRed: 0.42, green: 0.48, blue: 0.62, alpha: 1)
+                tunicShadow = NSColor(calibratedRed: 0.28, green: 0.32, blue: 0.45, alpha: 1)
+                trim = NSColor(calibratedRed: 0.85, green: 0.72, blue: 0.28, alpha: 1)
+                cape = NSColor(calibratedRed: 0.72, green: 0.14, blue: 0.18, alpha: 1)
+                pants = NSColor(calibratedRed: 0.22, green: 0.24, blue: 0.34, alpha: 1)
+                boots = NSColor(calibratedRed: 0.32, green: 0.22, blue: 0.14, alpha: 1)
+                weapon = NSColor(white: 0.92, alpha: 1)
+                accent = NSColor(calibratedRed: 0.55, green: 0.62, blue: 0.78, alpha: 1)
+            case .huntress:
+                hair = NSColor(calibratedRed: 0.1, green: 0.1, blue: 0.14, alpha: 1)
+                skin = NSColor(calibratedRed: 0.82, green: 0.66, blue: 0.55, alpha: 1)
+                skinShadow = NSColor(calibratedRed: 0.62, green: 0.48, blue: 0.4, alpha: 1)
+                tunic = NSColor(calibratedRed: 0.14, green: 0.14, blue: 0.2, alpha: 1)
+                tunicShadow = NSColor(calibratedRed: 0.08, green: 0.08, blue: 0.12, alpha: 1)
+                trim = NSColor(calibratedRed: 0.65, green: 0.12, blue: 0.16, alpha: 1)
+                cape = NSColor(calibratedRed: 0.12, green: 0.08, blue: 0.1, alpha: 1)
+                pants = NSColor(calibratedRed: 0.1, green: 0.1, blue: 0.15, alpha: 1)
+                boots = NSColor(calibratedRed: 0.12, green: 0.1, blue: 0.14, alpha: 1)
+                weapon = NSColor(white: 0.82, alpha: 1)
+                accent = NSColor(calibratedRed: 0.75, green: 0.12, blue: 0.15, alpha: 1)
+            case .koro:
+                hair = NSColor(calibratedRed: 0.28, green: 0.62, blue: 0.36, alpha: 1)
+                skin = NSColor(calibratedRed: 0.92, green: 0.76, blue: 0.64, alpha: 1)
+                skinShadow = NSColor(calibratedRed: 0.72, green: 0.56, blue: 0.46, alpha: 1)
+                tunic = NSColor(calibratedRed: 0.14, green: 0.32, blue: 0.22, alpha: 1)
+                tunicShadow = NSColor(calibratedRed: 0.08, green: 0.2, blue: 0.14, alpha: 1)
+                trim = NSColor(calibratedRed: 0.85, green: 0.78, blue: 0.4, alpha: 1)
+                cape = NSColor(calibratedRed: 0.1, green: 0.24, blue: 0.16, alpha: 1)
+                pants = NSColor(calibratedRed: 0.12, green: 0.16, blue: 0.18, alpha: 1)
+                boots = NSColor(calibratedRed: 0.16, green: 0.14, blue: 0.12, alpha: 1)
+                weapon = NSColor(white: 0.85, alpha: 1)
+                accent = NSColor(calibratedRed: 0.2, green: 0.5, blue: 0.3, alpha: 1)
             }
         }
     }
@@ -131,98 +150,150 @@ enum PixelArtGenerator {
         }
     }
 
+    private static func drawShadow(on canvas: inout PixelCanvas, state: CharacterState, frame: Int, bounce: Int) {
+        let width = state == .ride ? 14 : 10
+        canvas.fillRect(x: 16 - width / 2, y: 3, width: width, height: 2, color: NSColor(white: 0, alpha: 0.25))
+    }
+
     private static func drawCape(on canvas: inout PixelCanvas, palette: CharacterPalette, state: CharacterState, frame: Int, bounce: Int) {
-        let y = 8 + bounce
-        canvas.fillRect(x: 8, y: y, width: 16, height: 14, color: palette.cape)
+        let y = 9 + bounce
+        canvas.fillRect(x: 9, y: y, width: 14, height: 12, color: palette.cape)
+        canvas.fillRect(x: 8, y: y + 1, width: 1, height: 10, color: palette.outline)
+        canvas.fillRect(x: 23, y: y + 1, width: 1, height: 10, color: palette.outline)
+
         if state == .celebrate {
-            canvas.fillRect(x: 6, y: y + 10, width: 4, height: 6, color: palette.cape)
-            canvas.fillRect(x: 22, y: y + 10, width: 4, height: 6, color: palette.cape)
+            canvas.fillRect(x: 7, y: y + 8, width: 4, height: 6, color: palette.cape)
+            canvas.fillRect(x: 21, y: y + 8, width: 4, height: 6, color: palette.cape)
         } else if state == .ride {
-            canvas.fillRect(x: 10, y: y + 8, width: 12, height: 8, color: palette.cape.withAlphaComponent(0.8))
+            canvas.fillRect(x: 10, y: y + 6, width: 12, height: 6, color: palette.cape.withAlphaComponent(0.75))
         }
     }
 
-    private static func drawBody(on canvas: inout PixelCanvas, palette: CharacterPalette, state: CharacterState, frame: Int, bounce: Int) {
-        let y = 10 + bounce
-        canvas.fillRect(x: 11, y: y, width: 10, height: 10, color: palette.tunic)
-        canvas.fillRect(x: 11, y: y + 8, width: 10, height: 2, color: palette.trim)
-        canvas.fillRect(x: 13, y: y + 2, width: 6, height: 2, color: palette.trim)
+    private static func drawBody(on canvas: inout PixelCanvas, palette: CharacterPalette, kind: CharacterKind, state: CharacterState, frame: Int, bounce: Int) {
+        let y = 11 + bounce
+        canvas.fillRect(x: 11, y: y, width: 10, height: 9, color: palette.tunic)
+        canvas.fillRect(x: 11, y: y, width: 10, height: 1, color: palette.outline)
+        canvas.fillRect(x: 11, y: y + 8, width: 10, height: 1, color: palette.tunicShadow)
+        canvas.fillRect(x: 11, y: y + 6, width: 10, height: 2, color: palette.trim)
+        canvas.fillRect(x: 13, y: y + 2, width: 6, height: 2, color: palette.accent)
+
+        if kind == .knight {
+            canvas.fillRect(x: 10, y: y + 1, width: 2, height: 3, color: palette.accent)
+            canvas.fillRect(x: 20, y: y + 1, width: 2, height: 3, color: palette.accent)
+        }
 
         if state == .celebrate {
-            canvas.fillRect(x: 8, y: y + 4, width: 3, height: 7, color: palette.skin)
-            canvas.fillRect(x: 21, y: y + 4, width: 3, height: 7, color: palette.skin)
+            canvas.fillRect(x: 8, y: y + 3, width: 3, height: 6, color: palette.skin)
+            canvas.fillRect(x: 21, y: y + 3, width: 3, height: 6, color: palette.skin)
+            canvas.set(x: 8, y: y + 3, color: palette.outline)
+            canvas.set(x: 23, y: y + 3, color: palette.outline)
         }
     }
 
-    private static func drawHead(on canvas: inout PixelCanvas, palette: CharacterPalette, state: CharacterState, frame: Int, bounce: Int) {
-        let y = 18 + bounce
-        canvas.fillRect(x: 12, y: y, width: 8, height: 7, color: palette.skin)
-        canvas.fillRect(x: 11, y: y + 5, width: 10, height: 4, color: palette.hair)
-        canvas.fillRect(x: 10, y: y + 7, width: 3, height: 3, color: palette.hair)
-        canvas.fillRect(x: 19, y: y + 7, width: 3, height: 3, color: palette.hair)
-        canvas.fillRect(x: 13, y: y + 8, width: 2, height: 3, color: palette.hair)
-        canvas.fillRect(x: 17, y: y + 8, width: 2, height: 3, color: palette.hair)
-        canvas.set(x: 14, y: y + 2, color: NSColor.black)
-        canvas.set(x: 17, y: y + 2, color: NSColor.black)
+    private static func drawHead(on canvas: inout PixelCanvas, palette: CharacterPalette, kind: CharacterKind, state: CharacterState, frame: Int, bounce: Int) {
+        let y = 19 + bounce
+        switch kind {
+        case .knight:
+            canvas.fillRect(x: 11, y: y, width: 10, height: 7, color: palette.accent)
+            canvas.fillRect(x: 12, y: y + 1, width: 8, height: 5, color: palette.skin)
+            canvas.fillRect(x: 13, y: y + 3, width: 6, height: 2, color: palette.outline)
+            canvas.set(x: 14, y: y + 4, color: palette.skinShadow)
+            canvas.set(x: 17, y: y + 4, color: palette.skinShadow)
+            canvas.fillRect(x: 12, y: y + 6, width: 8, height: 2, color: palette.trim)
+            canvas.fillRect(x: 11, y: y - 1, width: 10, height: 2, color: palette.accent)
+            canvas.fillRect(x: 13, y: y - 2, width: 6, height: 1, color: palette.trim)
+        case .huntress:
+            canvas.fillRect(x: 11, y: y, width: 10, height: 8, color: palette.tunicShadow)
+            canvas.fillRect(x: 12, y: y + 1, width: 8, height: 6, color: palette.hair)
+            canvas.fillRect(x: 13, y: y + 3, width: 6, height: 2, color: palette.skin)
+            canvas.set(x: 14, y: y + 3, color: palette.outline)
+            canvas.set(x: 17, y: y + 3, color: palette.outline)
+            canvas.fillRect(x: 10, y: y + 6, width: 3, height: 3, color: palette.hair)
+            canvas.fillRect(x: 19, y: y + 6, width: 3, height: 3, color: palette.hair)
+        case .koro:
+            canvas.fillRect(x: 12, y: y + 1, width: 8, height: 6, color: palette.skin)
+            canvas.set(x: 14, y: y + 3, color: palette.outline)
+            canvas.set(x: 17, y: y + 3, color: palette.outline)
+            canvas.fillRect(x: 11, y: y + 6, width: 10, height: 3, color: palette.hair)
+            canvas.fillRect(x: 10, y: y + 4, width: 2, height: 4, color: palette.hair)
+            canvas.fillRect(x: 20, y: y + 4, width: 2, height: 4, color: palette.hair)
+            canvas.fillRect(x: 11, y: y + 5, width: 10, height: 1, color: palette.trim)
+        }
     }
 
-    private static func drawSword(on canvas: inout PixelCanvas, palette: CharacterPalette, state: CharacterState, frame: Int, bounce: Int) {
+    private static func drawWeapon(on canvas: inout PixelCanvas, palette: CharacterPalette, kind: CharacterKind, state: CharacterState, frame: Int, bounce: Int) {
         let y = 12 + bounce
+        drawSword(on: &canvas, palette: palette, state: state, frame: frame, y: y)
+    }
+
+    private static func drawSword(on canvas: inout PixelCanvas, palette: CharacterPalette, state: CharacterState, frame: Int, y: Int) {
         switch state {
         case .attack:
             switch frame % 4 {
             case 0:
-                canvas.fillRect(x: 22, y: y + 2, width: 2, height: 8, color: palette.sword)
-                canvas.fillRect(x: 21, y: y + 1, width: 4, height: 2, color: palette.trim)
+                canvas.fillRect(x: 22, y: y + 1, width: 2, height: 9, color: palette.weapon)
+                canvas.fillRect(x: 21, y: y, width: 4, height: 2, color: palette.trim)
+                canvas.set(x: 22, y: y + 10, color: palette.outline)
             case 1:
-                canvas.fillRect(x: 18, y: y + 6, width: 8, height: 2, color: palette.sword)
-                canvas.fillRect(x: 24, y: y + 4, width: 2, height: 6, color: palette.sword)
+                canvas.fillRect(x: 17, y: y + 6, width: 9, height: 2, color: palette.weapon)
+                canvas.fillRect(x: 24, y: y + 4, width: 2, height: 6, color: palette.weapon)
+                canvas.set(x: 25, y: y + 4, color: palette.outline)
             case 2:
-                canvas.fillRect(x: 14, y: y + 8, width: 10, height: 2, color: palette.sword)
+                canvas.fillRect(x: 14, y: y + 8, width: 11, height: 2, color: palette.weapon)
                 canvas.fillRect(x: 22, y: y + 6, width: 2, height: 2, color: palette.trim)
             default:
-                canvas.fillRect(x: 20, y: y + 4, width: 2, height: 7, color: palette.sword)
+                canvas.fillRect(x: 20, y: y + 3, width: 2, height: 8, color: palette.weapon)
+                canvas.fillRect(x: 19, y: y + 2, width: 4, height: 2, color: palette.trim)
             }
         case .fight:
             if frame % 2 == 0 {
-                canvas.fillRect(x: 21, y: y + 1, width: 2, height: 9, color: palette.sword)
-                canvas.fillRect(x: 20, y: y, width: 4, height: 2, color: palette.trim)
+                canvas.fillRect(x: 21, y: y, width: 2, height: 10, color: palette.weapon)
+                canvas.fillRect(x: 20, y: y - 1, width: 4, height: 2, color: palette.trim)
             } else {
-                canvas.fillRect(x: 19, y: y + 5, width: 7, height: 2, color: palette.sword)
-                canvas.fillRect(x: 24, y: y + 3, width: 2, height: 5, color: palette.sword)
+                canvas.fillRect(x: 18, y: y + 5, width: 8, height: 2, color: palette.weapon)
+                canvas.fillRect(x: 24, y: y + 3, width: 2, height: 5, color: palette.weapon)
             }
         case .celebrate:
-            canvas.fillRect(x: 7, y: y + 8, width: 2, height: 6, color: palette.sword)
-            canvas.fillRect(x: 23, y: y + 8, width: 2, height: 6, color: palette.sword)
+            canvas.fillRect(x: 7, y: y + 7, width: 2, height: 7, color: palette.weapon)
+            canvas.fillRect(x: 23, y: y + 7, width: 2, height: 7, color: palette.weapon)
         default:
-            canvas.fillRect(x: 21, y: y + 1, width: 2, height: 9, color: palette.sword)
-            canvas.fillRect(x: 20, y: y, width: 4, height: 2, color: palette.trim)
+            canvas.fillRect(x: 21, y: y, width: 2, height: 10, color: palette.weapon)
+            canvas.fillRect(x: 20, y: y - 1, width: 4, height: 2, color: palette.trim)
+            canvas.set(x: 22, y: y + 10, color: palette.outline)
         }
     }
 
     private static func drawLegs(on canvas: inout PixelCanvas, palette: CharacterPalette, state: CharacterState, frame: Int, bounce: Int) {
-        let baseY = 6 + bounce
+        let baseY = 5 + bounce
         switch state {
         case .run:
             if frame % 2 == 0 {
-                canvas.fillRect(x: 12, y: baseY, width: 3, height: 5, color: palette.pants)
-                canvas.fillRect(x: 17, y: baseY + 1, width: 3, height: 4, color: palette.pants)
+                canvas.fillRect(x: 12, y: baseY, width: 3, height: 4, color: palette.pants)
+                canvas.fillRect(x: 17, y: baseY + 1, width: 3, height: 3, color: palette.pants)
+                canvas.fillRect(x: 11, y: baseY - 1, width: 4, height: 2, color: palette.boots)
+                canvas.fillRect(x: 17, y: baseY, width: 4, height: 2, color: palette.boots)
             } else {
-                canvas.fillRect(x: 12, y: baseY + 1, width: 3, height: 4, color: palette.pants)
-                canvas.fillRect(x: 17, y: baseY, width: 3, height: 5, color: palette.pants)
+                canvas.fillRect(x: 12, y: baseY + 1, width: 3, height: 3, color: palette.pants)
+                canvas.fillRect(x: 17, y: baseY, width: 3, height: 4, color: palette.pants)
+                canvas.fillRect(x: 11, y: baseY, width: 4, height: 2, color: palette.boots)
+                canvas.fillRect(x: 17, y: baseY - 1, width: 4, height: 2, color: palette.boots)
             }
         case .ride:
-            canvas.fillRect(x: 10, y: baseY + 1, width: 5, height: 3, color: palette.pants)
-            canvas.fillRect(x: 17, y: baseY + 1, width: 5, height: 3, color: palette.pants)
+            canvas.fillRect(x: 11, y: baseY + 1, width: 4, height: 3, color: palette.pants)
+            canvas.fillRect(x: 17, y: baseY + 1, width: 4, height: 3, color: palette.pants)
+            canvas.fillRect(x: 10, y: baseY, width: 5, height: 2, color: palette.boots)
+            canvas.fillRect(x: 17, y: baseY, width: 5, height: 2, color: palette.boots)
         case .jump:
             canvas.fillRect(x: 11, y: baseY + 2, width: 4, height: 3, color: palette.pants)
             canvas.fillRect(x: 17, y: baseY + 3, width: 4, height: 3, color: palette.pants)
+            canvas.fillRect(x: 10, y: baseY + 1, width: 5, height: 2, color: palette.boots)
+            canvas.fillRect(x: 17, y: baseY + 2, width: 5, height: 2, color: palette.boots)
         default:
-            canvas.fillRect(x: 12, y: baseY, width: 3, height: 5, color: palette.pants)
-            canvas.fillRect(x: 17, y: baseY, width: 3, height: 5, color: palette.pants)
+            canvas.fillRect(x: 12, y: baseY, width: 3, height: 4, color: palette.pants)
+            canvas.fillRect(x: 17, y: baseY, width: 3, height: 4, color: palette.pants)
+            canvas.fillRect(x: 11, y: baseY - 1, width: 4, height: 2, color: palette.boots)
+            canvas.fillRect(x: 17, y: baseY - 1, width: 4, height: 2, color: palette.boots)
         }
-        canvas.fillRect(x: 11, y: baseY - 1, width: 4, height: 2, color: NSColor(white: 0.15, alpha: 1))
-        canvas.fillRect(x: 17, y: baseY - 1, width: 4, height: 2, color: NSColor(white: 0.15, alpha: 1))
     }
 
     // MARK: - Targets

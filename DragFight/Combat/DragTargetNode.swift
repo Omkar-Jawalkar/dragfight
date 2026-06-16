@@ -2,8 +2,6 @@ import SpriteKit
 
 final class DragTargetNode: SKNode {
     let targetType: DragTargetType
-    private let iconNode: SKSpriteNode
-    private let nameLabel: SKLabelNode
     private let hpBarBackground: SKShapeNode
     private let hpBarFill: SKShapeNode
 
@@ -12,9 +10,6 @@ final class DragTargetNode: SKNode {
 
     init(type: DragTargetType) {
         self.targetType = type
-        let texture = PixelArtGenerator.targetTexture(for: type)
-        iconNode = SKSpriteNode(texture: texture, size: CGSize(width: 52, height: 52))
-        nameLabel = SKLabelNode(fontNamed: "Menlo")
         hpBarBackground = SKShapeNode(rectOf: CGSize(width: 52, height: 5), cornerRadius: 2)
         hpBarFill = SKShapeNode(rectOf: CGSize(width: 52, height: 5), cornerRadius: 2)
         super.init()
@@ -28,24 +23,12 @@ final class DragTargetNode: SKNode {
     }
 
     private func setupNodes() {
-        iconNode.zPosition = 1
-        addChild(iconNode)
-
-        nameLabel.text = targetType.sampleFilename
-        nameLabel.fontSize = 9
-        nameLabel.fontColor = NSColor(white: 0.92, alpha: 1)
-        nameLabel.position = CGPoint(x: 0, y: -34)
-        nameLabel.zPosition = 2
-        addChild(nameLabel)
-
         hpBarBackground.fillColor = NSColor(white: 0.1, alpha: 0.55)
         hpBarBackground.strokeColor = .clear
-        hpBarBackground.position = CGPoint(x: 0, y: 34)
         addChild(hpBarBackground)
 
         hpBarFill.fillColor = NSColor(calibratedRed: 0.2, green: 0.85, blue: 0.35, alpha: 1)
         hpBarFill.strokeColor = .clear
-        hpBarFill.position = CGPoint(x: 0, y: 34)
         addChild(hpBarFill)
 
         updateHPBar(animated: false)
@@ -79,8 +62,7 @@ final class DragTargetNode: SKNode {
             SKAction.moveBy(x: 10, y: 2, duration: 0.05),
             SKAction.moveBy(x: -5, y: -2, duration: 0.025)
         ])
-        iconNode.run(shake)
-        nameLabel.run(shake)
+        run(shake)
     }
 
     private func updateHPBar(animated: Bool) {
@@ -101,17 +83,6 @@ final class DragTargetNode: SKNode {
             hpBarFill.fillColor = NSColor.systemYellow
         } else {
             hpBarFill.fillColor = NSColor(calibratedRed: 0.2, green: 0.85, blue: 0.35, alpha: 1)
-        }
-    }
-}
-
-private extension DragTargetType {
-    var sampleFilename: String {
-        switch self {
-        case .file: return "photo.jpg"
-        case .image: return "image.png"
-        case .text: return "notes.txt"
-        case .generic: return "item.dat"
         }
     }
 }

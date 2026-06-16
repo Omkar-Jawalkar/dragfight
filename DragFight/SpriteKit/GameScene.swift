@@ -29,16 +29,22 @@ final class GameScene: SKScene {
     private var cursorLocal: CGPoint = .zero
     private var previousCursorLocal: CGPoint = .zero
     private var secondsSinceCursorMove: TimeInterval = 0
+    private var cursorVelocity: CGVector = .zero
+    private var lastVelocitySample: CGPoint = .zero
 
     private var isSessionActive = false
     private var isEnding = false
-    private var isRiding = false
     private var hpEnabled = true
     private var lastUpdateTime: TimeInterval = 0
     private var endCompletion: (() -> Void)?
     private var speedLineCooldown: TimeInterval = 0
 
-    private let combatOffset = CGPoint(x: -26, y: -4)
+    private var combatOffset = CGPoint(x: -74, y: -6)
+    private let targetOffset = CGPoint(x: 4, y: 58)
+    /// While the drag is moving, the character trails this far behind the file.
+    private var trailDistance: CGFloat = 90
+    /// The drag is considered "stopped" once the cursor has been still this long.
+    private let settleDelay: TimeInterval = 0.16
 
     override init(size: CGSize) {
         super.init(size: size)
@@ -61,7 +67,21 @@ final class GameScene: SKScene {
         combat.attackInterval = attackInterval
         combat.effectsEnabled = effectsEnabled
         combat.hpEnabled = hpEnabled
+        combat.attackStyle = characterKind.attackStyle
+        combat.projectileStyle = characterKind.projectileStyle
+        combat.meleeSlashes = characterKind.meleeSlashes
         self.hpEnabled = hpEnabled
+
+        switch characterKind.attackStyle {
+        case .melee:
+            combatOffset = CGPoint(x: -48, y: -6)
+            combat.meleeRange = 72
+            trailDistance = 80
+        case .ranged:
+            combatOffset = CGPoint(x: -120, y: -8)
+            trailDistance = 110
+        }
+
         character?.setKind(characterKind)
         target?.setHPVisible(hpEnabled)
     }
@@ -73,16 +93,17 @@ final class GameScene: SKScene {
         position = .zero
         isSessionActive = true
         isEnding = false
-        isRiding = false
         lastUpdateTime = 0
         speedLineCooldown = 0
-        secondsSinceCursorMove = 0
+        secondsSinceCursorMove = settleDelay
+        cursorVelocity = .zero
         combat.reset()
 
         self.cursorLocal = cursorLocal
         previousCursorLocal = cursorLocal
+        lastVelocitySample = cursorLocal
 
-        let spawnOffset = CGPoint(x: -65, y: -18)
+        let spawnOffset = CGPoint(x: -95, y: -12)
         let characterStart = CGPoint(x: cursorLocal.x + spawnOffset.x, y: cursorLocal.y + spawnOffset.y)
         movement = CharacterMovement(position: characterStart)
 
@@ -176,68 +197,92 @@ final class GameScene: SKScene {
         lastUpdateTime = currentTime
         secondsSinceCursorMove += delta
 
+        // Smoothed cursor velocity, used for trailing-follow and settle detection.
+        let dt = CGFloat(max(delta, 0.001))
+        let instantaneous = CGVector(
+            dx: (cursorLocal.x - lastVelocitySample.x) / dt,
+            dy: (cursorLocal.y - lastVelocitySample.y) / dt
+        )
+        cursorVelocity.dx += (instantaneous.dx - cursorVelocity.dx) * 0.35
+        cursorVelocity.dy += (instantaneous.dy - cursorVelocity.dy) * 0.35
+        lastVelocitySample = cursorLocal
+
         let combatPos = combatPosition(relativeTo: target.position)
-        let cursorMovingRecently = secondsSinceCursorMove < 0.15
-        let cursorSpeed = cursorMovingRecently
-            ? hypot(cursorLocal.x - previousCursorLocal.x, cursorLocal.y - previousCursorLocal.y) / CGFloat(max(delta, 0.001))
-            : 0
+        let settled = secondsSinceCursorMove >= settleDelay
 
-        isRiding = cursorMovingRecently && cursorSpeed > 350
-
-        if isRiding {
-            let ridePosition = CGPoint(x: target.position.x - 22, y: target.position.y + 8)
-            movement.position = ridePosition
-            character.position = ridePosition
-            character.faceToward(target.position)
-            character.setMotionLinesVisible(true)
-            if character.state != .attack && character.state != .ride {
-                character.playState(.ride)
-            }
-
-            speedLineCooldown -= delta
-            if speedLineCooldown <= 0, combat.effectsEnabled {
-                effects.spawnSpeedLines(on: worldNode, at: target.position, facingRight: character.xScale >= 0)
-                speedLineCooldown = 0.1
-            }
+        // Pick where the character wants to be: trailing behind the drag while moving,
+        // or its combat position once the drag has stopped.
+        let followTarget: CGPoint
+        if settled {
+            followTarget = combatPos
         } else {
-            character.setMotionLinesVisible(false)
-            let distance = hypot(combatPos.x - character.position.x, combatPos.y - character.position.y)
-
-            if distance > 6 {
-                movement.update(target: combatPos, deltaTime: delta)
-                character.position = movement.position
-                character.faceToward(target.position)
-                if movement.speed > 25, character.state != .attack, character.state != .run {
-                    character.playState(.run)
-                }
+            let speed = hypot(cursorVelocity.dx, cursorVelocity.dy)
+            if speed > 60 {
+                let inverse = 1 / speed
+                followTarget = CGPoint(
+                    x: target.position.x - cursorVelocity.dx * inverse * trailDistance,
+                    y: target.position.y - cursorVelocity.dy * inverse * trailDistance
+                )
             } else {
-                movement.position = combatPos
-                character.position = combatPos
-                character.faceToward(target.position)
-                if character.state != .attack && character.state != .run && character.state != .ride {
-                    character.playState(.fight)
-                }
+                followTarget = combatPos
             }
         }
 
-        combat.update(
-            deltaTime: delta,
-            character: character,
-            target: target,
-            scene: worldNode,
-            effectsManager: effects
+        // Always move smoothly toward the follow target so the character chases the drag
+        // instead of teleporting/skipping to it.
+        movement.update(target: followTarget, deltaTime: delta)
+        character.position = movement.position
+        character.faceToward(target.position)
+
+        let distanceToCombat = hypot(
+            combatPos.x - character.position.x,
+            combatPos.y - character.position.y
         )
+        let inPosition = settled && distanceToCombat <= 14
+
+        if inPosition {
+            character.setMotionLinesVisible(false)
+            if character.state != .attack, character.state != .run, character.state != .fight {
+                character.playState(.fight)
+            }
+            // Attacks only resolve when the drag has stopped and the character has
+            // reached its attacking spot — so no phantom damage while dragging around.
+            combat.update(
+                deltaTime: delta,
+                character: character,
+                target: target,
+                scene: worldNode,
+                effectsManager: effects
+            )
+        } else {
+            let fast = movement.speed > 360
+            character.setMotionLinesVisible(fast)
+            if character.state != .run {
+                character.playState(.run)
+            }
+            if fast, combat.effectsEnabled {
+                speedLineCooldown -= delta
+                if speedLineCooldown <= 0 {
+                    effects.spawnSpeedLines(on: worldNode, at: character.position, facingRight: character.xScale >= 0)
+                    speedLineCooldown = 0.08
+                }
+            }
+        }
     }
 
     private func combatPosition(relativeTo targetPosition: CGPoint) -> CGPoint {
-        CGPoint(
-            x: targetPosition.x + combatOffset.x,
+        // Stand on whichever side the character is currently on so it doesn't cross over
+        // or overlap the dragged file.
+        let onLeft = (character?.position.x ?? targetPosition.x + combatOffset.x) <= targetPosition.x
+        let dx = onLeft ? combatOffset.x : -combatOffset.x
+        return CGPoint(
+            x: targetPosition.x + dx,
             y: targetPosition.y + combatOffset.y
         )
     }
 
     private func offsetTarget(from cursor: CGPoint) -> CGPoint {
-        CGPoint(x: cursor.x + 16, y: cursor.y + 16)
+        CGPoint(x: cursor.x + targetOffset.x, y: cursor.y + targetOffset.y)
     }
 
     private func finishEnding() {
@@ -256,7 +301,6 @@ final class GameScene: SKScene {
         target = nil
         isEnding = false
         isSessionActive = false
-        isRiding = false
         lastUpdateTime = 0
         endCompletion = nil
     }

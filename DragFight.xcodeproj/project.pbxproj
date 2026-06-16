@@ -33,6 +33,7 @@
 		A10000000000000000000024 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000024 /* SettingsStore.swift */; };
 		A10000000000000000000025 /* PixelArtGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000025 /* PixelArtGenerator.swift */; };
 		A10000000000000000000027 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000030 /* SettingsWindowController.swift */; };
+		A10000000000000000000028 /* CharacterSpriteSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000031 /* CharacterSpriteSheet.swift */; };
 		A10000000000000000000026 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000026 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -63,6 +64,7 @@
 		A20000000000000000000024 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
 		A20000000000000000000025 /* PixelArtGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelArtGenerator.swift; sourceTree = "<group>"; };
 		A20000000000000000000030 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
+		A20000000000000000000031 /* CharacterSpriteSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterSpriteSheet.swift; sourceTree = "<group>"; };
 		A20000000000000000000026 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A20000000000000000000027 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A20000000000000000000028 /* DragFight.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DragFight.entitlements; sourceTree = "<group>"; };
@@ -155,6 +157,7 @@
 				A20000000000000000000009 /* CharacterState.swift */,
 				A20000000000000000000010 /* CharacterNode.swift */,
 				A20000000000000000000011 /* CharacterMovement.swift */,
+				A20000000000000000000031 /* CharacterSpriteSheet.swift */,
 			);
 			path = Character;
 			sourceTree = "<group>";
@@ -292,6 +295,7 @@
 				A10000000000000000000009 /* CharacterState.swift in Sources */,
 				A10000000000000000000010 /* CharacterNode.swift in Sources */,
 				A10000000000000000000011 /* CharacterMovement.swift in Sources */,
+				A10000000000000000000028 /* CharacterSpriteSheet.swift in Sources */,
 				A10000000000000000000012 /* CombatSystem.swift in Sources */,
 				A10000000000000000000013 /* DragTargetNode.swift in Sources */,
 				A10000000000000000000014 /* DragTargetType.swift in Sources */,
