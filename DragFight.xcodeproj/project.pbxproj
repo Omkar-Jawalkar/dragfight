@@ -1,0 +1,437 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* DragFightApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* DragFightApp.swift */; };
+		A10000000000000000000002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* AppDelegate.swift */; };
+		A10000000000000000000003 /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* AppViewModel.swift */; };
+		A10000000000000000000004 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* MenuBarView.swift */; };
+		A10000000000000000000005 /* OverlayWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* OverlayWindowController.swift */; };
+		A10000000000000000000006 /* OverlayPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* OverlayPanel.swift */; };
+		A10000000000000000000007 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* GameScene.swift */; };
+		A10000000000000000000008 /* GameSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* GameSessionCoordinator.swift */; };
+		A10000000000000000000009 /* CharacterState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* CharacterState.swift */; };
+		A10000000000000000000010 /* CharacterNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* CharacterNode.swift */; };
+		A10000000000000000000011 /* CharacterMovement.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* CharacterMovement.swift */; };
+		A10000000000000000000012 /* CombatSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* CombatSystem.swift */; };
+		A10000000000000000000013 /* DragTargetNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* DragTargetNode.swift */; };
+		A10000000000000000000014 /* DragTargetType.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000014 /* DragTargetType.swift */; };
+		A10000000000000000000015 /* DamagePopupNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000015 /* DamagePopupNode.swift */; };
+		A10000000000000000000016 /* EffectsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* EffectsManager.swift */; };
+		A10000000000000000000017 /* DragDetectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000017 /* DragDetectionService.swift */; };
+		A10000000000000000000018 /* DragStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000018 /* DragStateMachine.swift */; };
+		A10000000000000000000019 /* CursorTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000019 /* CursorTracker.swift */; };
+		A10000000000000000000020 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000020 /* PermissionManager.swift */; };
+		A10000000000000000000021 /* DragContentInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000021 /* DragContentInspector.swift */; };
+		A10000000000000000000022 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000022 /* SettingsView.swift */; };
+		A10000000000000000000023 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000023 /* SettingsViewModel.swift */; };
+		A10000000000000000000024 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000024 /* SettingsStore.swift */; };
+		A10000000000000000000025 /* PixelArtGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000025 /* PixelArtGenerator.swift */; };
+		A10000000000000000000027 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000030 /* SettingsWindowController.swift */; };
+		A10000000000000000000026 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000026 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000001 /* DragFightApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragFightApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* OverlayWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindowController.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* OverlayPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayPanel.swift; sourceTree = "<group>"; };
+		A20000000000000000000007 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
+		A20000000000000000000008 /* GameSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSessionCoordinator.swift; sourceTree = "<group>"; };
+		A20000000000000000000009 /* CharacterState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterState.swift; sourceTree = "<group>"; };
+		A20000000000000000000010 /* CharacterNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterNode.swift; sourceTree = "<group>"; };
+		A20000000000000000000011 /* CharacterMovement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterMovement.swift; sourceTree = "<group>"; };
+		A20000000000000000000012 /* CombatSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombatSystem.swift; sourceTree = "<group>"; };
+		A20000000000000000000013 /* DragTargetNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragTargetNode.swift; sourceTree = "<group>"; };
+		A20000000000000000000014 /* DragTargetType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragTargetType.swift; sourceTree = "<group>"; };
+		A20000000000000000000015 /* DamagePopupNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DamagePopupNode.swift; sourceTree = "<group>"; };
+		A20000000000000000000016 /* EffectsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectsManager.swift; sourceTree = "<group>"; };
+		A20000000000000000000017 /* DragDetectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragDetectionService.swift; sourceTree = "<group>"; };
+		A20000000000000000000018 /* DragStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragStateMachine.swift; sourceTree = "<group>"; };
+		A20000000000000000000019 /* CursorTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorTracker.swift; sourceTree = "<group>"; };
+		A20000000000000000000020 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
+		A20000000000000000000021 /* DragContentInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragContentInspector.swift; sourceTree = "<group>"; };
+		A20000000000000000000022 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A20000000000000000000023 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		A20000000000000000000024 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000025 /* PixelArtGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelArtGenerator.swift; sourceTree = "<group>"; };
+		A20000000000000000000030 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
+		A20000000000000000000026 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20000000000000000000027 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000000000000000000028 /* DragFight.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DragFight.entitlements; sourceTree = "<group>"; };
+		A20000000000000000000029 /* DragFight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DragFight.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000002 /* DragFight */,
+				A40000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000000000000000000002 /* DragFight */ = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000004 /* App */,
+				A40000000000000000000005 /* MenuBar */,
+				A40000000000000000000006 /* Overlay */,
+				A40000000000000000000007 /* SpriteKit */,
+				A40000000000000000000008 /* Character */,
+				A40000000000000000000009 /* Combat */,
+				A40000000000000000000010 /* Accessibility */,
+				A40000000000000000000011 /* Settings */,
+				A40000000000000000000012 /* Supporting */,
+				A40000000000000000000013 /* Resources */,
+			);
+			path = DragFight;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000029 /* DragFight.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000004 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* DragFightApp.swift */,
+				A20000000000000000000002 /* AppDelegate.swift */,
+				A20000000000000000000003 /* AppViewModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000005 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000004 /* MenuBarView.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000006 /* Overlay */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000005 /* OverlayWindowController.swift */,
+				A20000000000000000000006 /* OverlayPanel.swift */,
+			);
+			path = Overlay;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000007 /* SpriteKit */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000007 /* GameScene.swift */,
+				A20000000000000000000008 /* GameSessionCoordinator.swift */,
+			);
+			path = SpriteKit;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000008 /* Character */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000009 /* CharacterState.swift */,
+				A20000000000000000000010 /* CharacterNode.swift */,
+				A20000000000000000000011 /* CharacterMovement.swift */,
+			);
+			path = Character;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000009 /* Combat */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000012 /* CombatSystem.swift */,
+				A20000000000000000000013 /* DragTargetNode.swift */,
+				A20000000000000000000014 /* DragTargetType.swift */,
+				A20000000000000000000015 /* DamagePopupNode.swift */,
+				A20000000000000000000016 /* EffectsManager.swift */,
+			);
+			path = Combat;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000010 /* Accessibility */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000017 /* DragDetectionService.swift */,
+				A20000000000000000000018 /* DragStateMachine.swift */,
+				A20000000000000000000019 /* CursorTracker.swift */,
+				A20000000000000000000020 /* PermissionManager.swift */,
+				A20000000000000000000021 /* DragContentInspector.swift */,
+			);
+			path = Accessibility;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000011 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000022 /* SettingsView.swift */,
+				A20000000000000000000023 /* SettingsViewModel.swift */,
+				A20000000000000000000024 /* SettingsStore.swift */,
+				A20000000000000000000030 /* SettingsWindowController.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000012 /* Supporting */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000025 /* PixelArtGenerator.swift */,
+			);
+			path = Supporting;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000013 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000026 /* Assets.xcassets */,
+				A20000000000000000000027 /* Info.plist */,
+				A20000000000000000000028 /* DragFight.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000001 /* DragFight */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A70000000000000000000003 /* Build configuration list for PBXNativeTarget "DragFight" */;
+			buildPhases = (
+				A50000000000000000000002 /* Sources */,
+				A30000000000000000000001 /* Frameworks */,
+				A50000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DragFight;
+			productName = DragFight;
+			productReference = A20000000000000000000029 /* DragFight.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A60000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A50000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A70000000000000000000001 /* Build configuration list for PBXProject "DragFight" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A40000000000000000000001;
+			productRefGroup = A40000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000000000000000000001 /* DragFight */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A50000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000026 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A50000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* DragFightApp.swift in Sources */,
+				A10000000000000000000002 /* AppDelegate.swift in Sources */,
+				A10000000000000000000003 /* AppViewModel.swift in Sources */,
+				A10000000000000000000004 /* MenuBarView.swift in Sources */,
+				A10000000000000000000005 /* OverlayWindowController.swift in Sources */,
+				A10000000000000000000006 /* OverlayPanel.swift in Sources */,
+				A10000000000000000000007 /* GameScene.swift in Sources */,
+				A10000000000000000000008 /* GameSessionCoordinator.swift in Sources */,
+				A10000000000000000000009 /* CharacterState.swift in Sources */,
+				A10000000000000000000010 /* CharacterNode.swift in Sources */,
+				A10000000000000000000011 /* CharacterMovement.swift in Sources */,
+				A10000000000000000000012 /* CombatSystem.swift in Sources */,
+				A10000000000000000000013 /* DragTargetNode.swift in Sources */,
+				A10000000000000000000014 /* DragTargetType.swift in Sources */,
+				A10000000000000000000015 /* DamagePopupNode.swift in Sources */,
+				A10000000000000000000016 /* EffectsManager.swift in Sources */,
+				A10000000000000000000017 /* DragDetectionService.swift in Sources */,
+				A10000000000000000000018 /* DragStateMachine.swift in Sources */,
+				A10000000000000000000019 /* CursorTracker.swift in Sources */,
+				A10000000000000000000020 /* PermissionManager.swift in Sources */,
+				A10000000000000000000021 /* DragContentInspector.swift in Sources */,
+				A10000000000000000000022 /* SettingsView.swift in Sources */,
+				A10000000000000000000023 /* SettingsViewModel.swift in Sources */,
+				A10000000000000000000024 /* SettingsStore.swift in Sources */,
+				A10000000000000000000025 /* PixelArtGenerator.swift in Sources */,
+				A10000000000000000000027 /* SettingsWindowController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A80000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A80000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A80000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DragFight/Resources/DragFight.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DragFight/Resources/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dragfight.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A80000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DragFight/Resources/DragFight.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DragFight/Resources/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dragfight.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A70000000000000000000001 /* Build configuration list for PBXProject "DragFight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A80000000000000000000001 /* Debug */,
+				A80000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A70000000000000000000003 /* Build configuration list for PBXNativeTarget "DragFight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A80000000000000000000003 /* Debug */,
+				A80000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A60000000000000000000001 /* Project object */;
+}
